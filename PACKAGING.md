@@ -42,6 +42,24 @@ to stay stable:
 Keep shipping the portable ZIPs even after adding an installer, so existing
 portable builds can still self-update.
 
+## Published v0.1.17 release
+
+The first GitHub Actions release completed successfully on 2026-12-24:
+<https://github.com/kevanrafa/Integrity-client/releases/tag/v0.1.17>
+
+| Asset | Size |
+| --- | --- |
+| `integrity-client-clickgui-linux-x86_64.zip` | 54,349,685 bytes (51.8 MiB) |
+| `integrity-client-clickgui-windows-x86_64.exe.zip` | 57,303,242 bytes (54.6 MiB) |
+| `integrity-client-html-beta.html` | 14,529,540 bytes (13.9 MiB) |
+| `integrity-client-html-legit-beta.html` | 12,765,008 bytes (12.2 MiB) |
+| `integrity-client-html-mobile-beta.html` | 14,166,750 bytes (13.5 MiB) |
+| `integrity-client-linux-x86_64.zip` | 50,860,443 bytes (48.5 MiB) |
+| `integrity-client-windows-x86_64.exe.zip` | 53,734,296 bytes (51.2 MiB) |
+
+The Windows ZIPs include the singleplayer world DLL, unlike the local MSVC
+binary measured above.
+
 ## Planned Windows installer
 
 - Use Inno Setup (LZMA2 solid compression) to produce a single
