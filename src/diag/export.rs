@@ -12,7 +12,7 @@ pub(crate) const COPY_CHARS: usize = 60_000;
 const ISSUE_URL_LOG_CHARS: usize = 6000;
 
 const NEW_BUG_URL: &str =
-    "https://github.com/kevanrafa/integrity-client/issues/new?template=1-bug.yml";
+    "https://github.com/kevanrafa/Integrity-client/issues/new?template=1-bug.yml";
 
 #[cfg(not(target_os = "android"))]
 pub(crate) fn push(line: &str) {

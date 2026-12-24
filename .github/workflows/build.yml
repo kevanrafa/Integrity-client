@@ -260,7 +260,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'kevanrafa/integrity-client' && !cancelled() && !failure()
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'kevanrafa/Integrity-client' && !cancelled() && !failure()
     needs: [version, linux, linux-arm, windows, web, android]
     runs-on: ubuntu-latest
     permissions:

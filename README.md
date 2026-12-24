@@ -7,7 +7,7 @@ This fork keeps Torch's game engine and adds its own branding, its own config/ca
 **Supported versions:** `26.3`, `26.2`, `26.1`, and `1.21.11`. One build joins all of them; there is no separate install per version.
 
 > [!WARNING]
-> Integrity Client is in early development. Some features are missing and things will break. [Report a bug or suggest a feature](https://github.com/kevanrafa/integrity-client/issues/new/choose).
+> Integrity Client is in early development. Some features are missing and things will break. [Report a bug or suggest a feature](https://github.com/kevanrafa/Integrity-client/issues/new/choose).
 
 ## Download
 
@@ -16,7 +16,7 @@ There are no prebuilt Integrity Client releases yet; build it from source below.
 ## Build from source
 
 ```sh
-git clone https://github.com/kevanrafa/integrity-client.git
+git clone https://github.com/kevanrafa/Integrity-client.git
 cd integrity-client
 cargo build --release --features click_gui,shader_support,audio,explore_modrinth,lua_mods,tutorial,seed_cracker
 ```

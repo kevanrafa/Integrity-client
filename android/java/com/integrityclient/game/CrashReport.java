@@ -44,7 +44,7 @@ public final class CrashReport extends Activity {
     private static final int LOG_LINES = 1000;
     private static final int GAME_LOG_LINES = 300;
     private static final int CRASH_LINES = 200;
-    private static final String NEW_ISSUE_URL = "https://github.com/kevanrafa/integrity-client/issues/new?template=2-crash.yml";
+    private static final String NEW_ISSUE_URL = "https://github.com/kevanrafa/Integrity-client/issues/new?template=2-crash.yml";
     private static final int ISSUE_URL_LOG_CHARS = 6000;
 
     private static final int TRACE_CHARS = 100_000;

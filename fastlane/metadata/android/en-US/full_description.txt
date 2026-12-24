@@ -12,6 +12,6 @@ Network use:
 - Player skins and capes are downloaded from Mojang's servers (during gameplay)
 
 Integrity Client is in early development. Some features are missing and things might be broken.
-https://github.com/kevanrafa/integrity-client/issues
+https://github.com/kevanrafa/Integrity-client/issues
 
 Integrity Client is a fork of Torch Client (https://github.com/torch-client/torch-client) and is not affiliated with Mojang Studios or Microsoft.

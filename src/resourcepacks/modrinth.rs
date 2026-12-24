@@ -10,7 +10,7 @@ use crate::platform::{http, packfs, storage};
 pub(crate) const USER_AGENT: &str = concat!(
     "integrity-client/",
     env!("CARGO_PKG_VERSION"),
-    " (github.com/kevanrafa/integrity-client)"
+    " (github.com/kevanrafa/Integrity-client)"
 );
 
 const API: &str = "https://api.modrinth.com/v2";

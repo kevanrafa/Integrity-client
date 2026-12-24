@@ -6,10 +6,10 @@ use crate::text::LINE_HEIGHT;
 
 const LAYOUT: HeaderFooter = HeaderFooter::new(HeaderFooter::DEFAULT_H, 42.0);
 
-const GITHUB_URL: &str = "https://github.com/kevanrafa/integrity-client";
+const GITHUB_URL: &str = "https://github.com/kevanrafa/Integrity-client";
 const UPSTREAM_URL: &str = "https://github.com/torch-client/torch-client";
 const LICENSE_URL: &str = "https://www.gnu.org/licenses/agpl-3.0.html";
-const ISSUES_URL: &str = "https://github.com/kevanrafa/integrity-client/issues";
+const ISSUES_URL: &str = "https://github.com/kevanrafa/Integrity-client/issues";
 const WEBSITE_LABEL: &str = "Report an issue";
 const LINK_BLUE: u32 = 0x5555FF;
 

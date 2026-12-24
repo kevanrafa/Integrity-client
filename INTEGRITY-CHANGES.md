@@ -30,7 +30,7 @@ remains with the Torch Client authors; see `LICENSE`,
   IPv4-only networks when an AAAA record came first. Added unit tests for the
   address selection.
 - Update checking and self-update now target
-  `https://github.com/kevanrafa/integrity-client` instead of the Torch
+  `https://github.com/kevanrafa/Integrity-client` instead of the Torch
   repository, and self-update asset names use `integrity-client-`.
 - Issue-report links, crash report links, and the Modrinth API user agent now
   refer to the Integrity Client fork.

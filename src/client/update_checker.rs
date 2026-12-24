@@ -5,9 +5,9 @@ use crate::platform::storage;
 use crate::platform::time::unix_time;
 
 pub(super) const LATEST_API: &str =
-    "https://api.github.com/repos/kevanrafa/integrity-client/releases/latest";
+    "https://api.github.com/repos/kevanrafa/Integrity-client/releases/latest";
 pub(crate) const RELEASES_URL: &str =
-    "https://github.com/kevanrafa/integrity-client/releases/latest";
+    "https://github.com/kevanrafa/Integrity-client/releases/latest";
 const RECHECK_SECS: u64 = 24 * 60 * 60;
 
 const YES: &str = "yes";
