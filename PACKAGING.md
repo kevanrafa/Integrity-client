@@ -1,0 +1,68 @@
+# Packaging notes
+
+Status as of 2026-12-24. These notes track the Windows compression and installer work.
+
+## Current portable build
+
+Local Windows MSVC release build, with the feature set from the README
+(`click_gui,shader_support,audio,explore_modrinth,lua_mods,tutorial,seed_cracker`):
+
+| Form | Size |
+| --- | --- |
+| Raw `integrity-client.exe` | 108,897,280 bytes (103.9 MiB) |
+| ZIP (deflate, optimal) | 35,662,020 bytes (34.0 MiB) |
+| ZIP via bsdtar | 34,195,461 bytes (32.6 MiB) |
+| zstd `-19` | 24,196,204 bytes (23.1 MiB) |
+| zstd `--ultra -22` | 23,192,547 bytes (22.1 MiB) |
+
+The local MSVC binary has not been stripped. The release workflow builds
+Windows with `x86_64-pc-windows-gnu` and runs `strip`, so its raw and
+compressed sizes should be checked separately from the numbers above.
+
+## Current release pipeline
+
+`.github/workflows/build.yml` is triggered manually with `workflow_dispatch`.
+By default it builds:
+
+- Linux x86_64 desktop and desktop_clickgui ZIPs
+- Windows x86_64 desktop and desktop_clickgui ZIPs
+- Web `web`, `web_legit`, and `web_mobile` single-file HTML builds
+
+Optional jobs build Linux arm64, macOS x86_64/arm64, and Android. The release
+job creates `v<version>` with GitHub CLI and attaches all artifacts.
+
+The self-updater in `src/client/self_update.rs` expects these ZIP asset names
+to stay stable:
+
+- `integrity-client-windows-x86_64.exe.zip`
+- `integrity-client-clickgui-windows-x86_64.exe.zip`
+- `integrity-client-linux-x86_64.zip`
+- `integrity-client-clickgui-linux-x86_64.zip`
+
+Keep shipping the portable ZIPs even after adding an installer, so existing
+portable builds can still self-update.
+
+## Planned Windows installer
+
+- Use Inno Setup (LZMA2 solid compression) to produce a single
+  `IntegrityClient-Setup-<version>.exe`.
+- Default to a per-user install under `%LOCALAPPDATA%\Programs\Integrity Client`
+  so no administrator rights are needed.
+- Add Start Menu and optional desktop shortcuts, an uninstaller, and optionally
+  a `.torchreplay` file association.
+- Keep user config and assets in `%LOCALAPPDATA%\integrity-client`; do not pack
+  or overwrite them on upgrade/uninstall by default.
+- Add a Windows CI job to compile the installer and upload it to the same
+  release alongside the portable ZIPs.
+- Test install, upgrade over an existing install, uninstall, first launch asset
+  download, and the portable self-updater separately.
+- Code signing is still needed to avoid SmartScreen warnings on downloaded
+  installers; plan for a certificate later.
+
+## Possible size reductions to evaluate
+
+- Add release profile options such as `strip = "symbols"` and test
+  `lto = "thin"` / `codegen-units = 1` (measure build time and runtime).
+- Compare the stripped GNU Windows executable from CI with the local MSVC build
+  before choosing the installer payload.
+- Measure the Inno Setup LZMA2 output against the zstd and ZIP baselines above.
