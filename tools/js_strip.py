@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Strip the comments out of the JavaScript wasm-bindgen generates.
 
-    tools/js_strip.py web-output/default/site/torch-client.js
+    tools/js_strip.py web-output/default/site/integrity-client.js
 """
 
 import sys

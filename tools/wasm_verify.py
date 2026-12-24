@@ -4,7 +4,7 @@
     Uncaught RangeError: failed to grow table
         __wbindgen_init_externref_table
     stopping it growing;
-    tools/wasm_verify.py web-output/hardened/site/torch-client_bg.wasm
+    tools/wasm_verify.py web-output/hardened/site/integrity-client_bg.wasm
 """
 
 import sys

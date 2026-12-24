@@ -57,7 +57,7 @@ fn poll() {
 
     let result = crate::platform::java::with_activity(|env, activity| {
         let class =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.FilePicker")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.FilePicker")?;
         let answer = env
             .call_static_method(
                 &class,
@@ -123,7 +123,7 @@ fn open(dir: &Path, types: &str) -> bool {
 
     let result = crate::platform::java::with_activity(|env, activity| {
         let class =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.FilePicker")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.FilePicker")?;
         let dir: JObject = env.new_string(dir.to_string_lossy())?.into();
         let types: JObject = env.new_string(types)?.into();
         env.call_static_method(

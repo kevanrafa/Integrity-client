@@ -1,4 +1,4 @@
-package com.torchclient.game;
+package com.integrityclient.game;
 
 import android.app.Activity;
 import android.content.ContentResolver;
@@ -15,7 +15,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public final class Gallery {
-    private static final String FOLDER = "Torch Client";
+    private static final String FOLDER = "Integrity Client";
 
     private static Uri pending;
 

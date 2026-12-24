@@ -1,11 +1,11 @@
 [package]
-name = "torch-client"
+name = "integrity-client"
 version = "0.1.17"
 edition = "2024"
 license = "AGPL-3.0-or-later"
 
 [lib]
-name = "torch_client"
+name = "integrity_client"
 crate-type = ["rlib"]
 
 [features]

@@ -103,7 +103,7 @@
   "clickgui.mod_editor.web_note": "Saved mods last as long as this tab",
   "clickgui.mod_editor.save": "Save",
   "clickgui.explore.open_website": "Open website",
-  "clickgui.explore.ask": "Nothing here touches the network until you press the button below. It then downloads torchclient.com/mods-2026/index.json and every mod zip it lists into memory, now and each time this screen opens. A mod is only saved when you press its Install.",
+  "clickgui.explore.ask": "Nothing here touches the network until you press the button below. It then downloads the mod catalog and every mod archive it lists into memory, now and each time this screen opens. A mod is only saved when you press its Install.",
   "clickgui.explore.allow": "Load mods from online server",
   "clickgui.explore.reading": "Reading the mod list...",
   "clickgui.explore.downloading": "Downloading %s of %s...",

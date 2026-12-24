@@ -87,7 +87,7 @@ mod android {
         let class = crate::platform::java::app_class(
             env,
             activity,
-            "com.torchclient.game.ConnectionService",
+            "com.integrityclient.game.ConnectionService",
         )?;
         match call {
             Call::Start(address) => {

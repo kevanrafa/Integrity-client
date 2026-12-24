@@ -30,7 +30,7 @@ def default_out(site):
     try:
         name = read(os.path.join(build, "release-name.txt")).strip()
     except FileNotFoundError:
-        return os.path.join(build, "torch-client-single.html")
+        return os.path.join(build, "integrity-client-single.html")
     os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
     return os.path.join(ROOT, "dist", name)
 
@@ -179,13 +179,13 @@ def main():
 
     page = read(os.path.join(site, "index.html"))
 
-    wasm_paths = sorted(glob.glob(os.path.join(site, "torch-client_bg*.wasm.gz")))
+    wasm_paths = sorted(glob.glob(os.path.join(site, "integrity-client_bg*.wasm.gz")))
     if not wasm_paths:
-        sys.exit("no torch-client_bg*.wasm.gz in " + site)
+        sys.exit("no integrity-client_bg*.wasm.gz in " + site)
     wasm_path = wasm_paths[-1]
     wasm_name = os.path.basename(wasm_path)
 
-    m = re.search(r"""from\s*["']\./(torch-client[^"']*\.js)["']""", page)
+    m = re.search(r"""from\s*["']\./(integrity-client[^"']*\.js)["']""", page)
     if not m:
         sys.exit("page has no static import of the glue")
     glue_name = m.group(1)

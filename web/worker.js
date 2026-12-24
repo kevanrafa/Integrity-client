@@ -1,4 +1,4 @@
-import init, { start_mesh_worker } from "./torch-client.js";
+import init, { start_mesh_worker } from "./integrity-client.js";
 
 const queued = [];
 

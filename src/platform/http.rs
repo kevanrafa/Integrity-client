@@ -1,4 +1,4 @@
-pub(crate) const USER_AGENT: &str = concat!("torch-client/", env!("CARGO_PKG_VERSION"));
+pub(crate) const USER_AGENT: &str = concat!("integrity-client/", env!("CARGO_PKG_VERSION"));
 
 pub(crate) enum Fetched {
     Body(Vec<u8>),

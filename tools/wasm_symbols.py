@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Keep a stripped wasm module debuggable.
 
-    tools/wasm_symbols.py dump   dist/torch-client_bg.wasm dist-symbols.txt
-    tools/wasm_symbols.py strip  dist/torch-client_bg.wasm
+    tools/wasm_symbols.py dump   dist/integrity-client_bg.wasm dist-symbols.txt
+    tools/wasm_symbols.py strip  dist/integrity-client_bg.wasm
     tools/wasm_symbols.py resolve dist-symbols.txt 112876 98304
 """
 

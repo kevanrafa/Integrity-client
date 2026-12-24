@@ -1,7 +1,7 @@
 {
   "log_export.title": "Export Log",
   "log_export.info_1": "Copy it into a bug report, or send it to whoever is helping you.",
-  "log_export.info_android": "It is also in the Files app: Torch Client > logs.",
+  "log_export.info_android": "It is also in the Files app: Integrity Client > logs.",
   "log_export.info_session": "Only this session: restarting the game starts a new log.",
   "log_export.copy": "Copy to Clipboard",
   "log_export.save": "Save to File",

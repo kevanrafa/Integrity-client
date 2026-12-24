@@ -28,7 +28,7 @@ fn to_gallery(image: &image::RgbImage) -> Option<String> {
     let name = format!("{}.png", timestamp(epoch_secs()));
     let result = crate::platform::java::with_activity(|env, activity| {
         let class =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.Gallery")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.Gallery")?;
         let path: JObject = env.new_string(source.to_string_lossy())?.into();
         let file: JObject = env.new_string(&name)?.into();
         env.call_static_method(

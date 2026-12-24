@@ -1,4 +1,4 @@
-package com.torchclient.game;
+package com.integrityclient.game;
 
 import android.content.Context;
 import android.database.Cursor;

@@ -5,14 +5,14 @@ const KEPT: usize = 4000;
 static RECENT: std::sync::Mutex<std::collections::VecDeque<String>> =
     std::sync::Mutex::new(std::collections::VecDeque::new());
 
-pub(crate) const FILE_NAME: &str = "torch-client-log.txt";
+pub(crate) const FILE_NAME: &str = "integrity-client-log.txt";
 
 pub(crate) const COPY_CHARS: usize = 60_000;
 
 const ISSUE_URL_LOG_CHARS: usize = 6000;
 
 const NEW_BUG_URL: &str =
-    "https://github.com/torch-client/torch-client/issues/new?template=1-bug.yml";
+    "https://github.com/kevanrafa/integrity-client/issues/new?template=1-bug.yml";
 
 #[cfg(not(target_os = "android"))]
 pub(crate) fn push(line: &str) {
@@ -125,7 +125,7 @@ fn header() -> String {
     let gpu =
         crate::diag::panic_report::adapter().unwrap_or_else(|| String::from("not created yet"));
     format!(
-        "Torch Client {} ({})\nos : {}\ngpu: {gpu}\n",
+        "Integrity Client {} ({})\nos : {}\ngpu: {gpu}\n",
         env!("CARGO_PKG_VERSION"),
         platform(),
         os(),

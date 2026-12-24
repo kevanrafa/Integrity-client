@@ -32,7 +32,7 @@ APPLE_HEAD = (
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
-    '<meta name="apple-mobile-web-app-title" content="Torch">\n'
+    '<meta name="apple-mobile-web-app-title" content="Integrity">\n'
     '<link rel="apple-touch-icon" href="icon-192.png">'
 )
 

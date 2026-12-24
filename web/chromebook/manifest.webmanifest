@@ -1,6 +1,6 @@
 {
-  "name": "Torch Client",
-  "short_name": "Torch",
+  "name": "Integrity Client",
+  "short_name": "Integrity",
   "description": "Unofficial Minecraft client to play in your browser",
   "start_url": "./",
   "scope": "./",

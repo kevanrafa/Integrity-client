@@ -1137,7 +1137,7 @@ pub(crate) mod android {
             return Ok(class);
         }
         let local =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.TextMirror")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.TextMirror")?;
         let global = env.new_global_ref(&local)?;
         Ok(CLASS.get_or_init(|| global))
     }

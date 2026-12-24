@@ -163,7 +163,7 @@ impl Slot {
 
     #[cfg(target_arch = "wasm32")]
     fn web_key(&self) -> String {
-        format!("torch-client/{}", self.0)
+        format!("integrity-client/{}", self.0)
     }
 
     #[cfg(target_arch = "wasm32")]
@@ -193,19 +193,19 @@ pub(crate) fn dir() -> std::path::PathBuf {
 }
 
 #[cfg(target_os = "windows")]
-pub(crate) const WINDOWS_FOLDER: &str = "torch-client";
+pub(crate) const WINDOWS_FOLDER: &str = "integrity-client";
 
 #[cfg(not(any(target_arch = "wasm32", target_os = "android", target_os = "windows")))]
 fn default_dir() -> std::path::PathBuf {
     #[cfg(target_os = "linux")]
     if let Some(base) = xdg_config_home().filter(|p| p.is_dir()) {
-        return base.join("torch-client");
+        return base.join("integrity-client");
     }
     #[cfg(target_os = "macos")]
     if let Some(base) = macos_library("Application Support") {
-        return base.join("torch-client");
+        return base.join("integrity-client");
     }
-    std::path::PathBuf::from("/tmp/torch-client")
+    std::path::PathBuf::from("/tmp/integrity-client")
 }
 
 #[cfg(target_os = "macos")]

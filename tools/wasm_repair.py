@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repair what the optimiser breaks on this module.
 
-    tools/wasm_repair.py web-output/hardened/site/torch-client_bg.wasm
+    tools/wasm_repair.py web-output/hardened/site/integrity-client_bg.wasm
 """
 
 import sys

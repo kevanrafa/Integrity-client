@@ -98,7 +98,7 @@ pub(crate) fn log(priority: i32, message: &str) {
             }
         }
     };
-    let Ok(tag) = CString::new("torch-client") else {
+    let Ok(tag) = CString::new("integrity-client") else {
         return;
     };
     unsafe { __android_log_write(priority, tag.as_ptr(), text.as_ptr()) };

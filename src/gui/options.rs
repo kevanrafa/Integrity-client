@@ -204,7 +204,7 @@ const NOTHING_MISSING: Key = Key::of("options_screen.nothing_missing");
 #[cfg(all(target_arch = "wasm32", feature = "asset_download"))]
 const EXPORT_DATA: Key = Key::of("options_screen.export_data");
 #[cfg(all(target_arch = "wasm32", feature = "asset_download"))]
-const EXPORT_FILE: &str = "torch-client-data.zip";
+const EXPORT_FILE: &str = "integrity-client-data.zip";
 #[cfg(all(target_arch = "wasm32", feature = "asset_download"))]
 const EXPORT_ASSETS: Key = Key::of("options_screen.export_assets");
 #[cfg(all(target_arch = "wasm32", feature = "asset_download"))]

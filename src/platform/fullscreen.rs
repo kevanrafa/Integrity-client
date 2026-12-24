@@ -49,8 +49,11 @@ mod android {
 
     pub(super) fn immersive() {
         let result = crate::platform::java::with_activity(|env, activity| {
-            let class =
-                crate::platform::java::app_class(env, activity, "com.torchclient.game.Immersive")?;
+            let class = crate::platform::java::app_class(
+                env,
+                activity,
+                "com.integrityclient.game.Immersive",
+            )?;
             env.call_static_method(
                 &class,
                 jni_str!("install"),

@@ -1,4 +1,4 @@
-package com.torchclient.game;
+package com.integrityclient.game;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -44,7 +44,7 @@ public final class CrashReport extends Activity {
     private static final int LOG_LINES = 1000;
     private static final int GAME_LOG_LINES = 300;
     private static final int CRASH_LINES = 200;
-    private static final String NEW_ISSUE_URL = "https://github.com/torch-client/torch-client/issues/new?template=2-crash.yml";
+    private static final String NEW_ISSUE_URL = "https://github.com/kevanrafa/integrity-client/issues/new?template=2-crash.yml";
     private static final int ISSUE_URL_LOG_CHARS = 6000;
 
     private static final int TRACE_CHARS = 100_000;
@@ -336,7 +336,7 @@ public final class CrashReport extends Activity {
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Throwable ignored) {
         }
-        out.append("Torch Client ").append(version).append('\n');
+        out.append("Integrity Client ").append(version).append('\n');
         out.append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
         out.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
         out.append("ABI: ").append(Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "?").append('\n');
@@ -398,7 +398,7 @@ public final class CrashReport extends Activity {
         });
 
         TextView title = new TextView(this);
-        title.setText("Torch Client hit an error last time");
+        title.setText("Integrity Client hit an error last time");
         title.setTextColor(Color.WHITE);
         title.setTextSize(20);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -429,12 +429,12 @@ public final class CrashReport extends Activity {
         buttons.setPadding(0, pad / 2, 0, 0);
         buttons.addView(button("Copy", v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("Torch Client crash report", report));
+            cm.setPrimaryClip(ClipData.newPlainText("Integrity Client crash report", report));
             Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
         }));
         buttons.addView(button("Report", v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            cm.setPrimaryClip(ClipData.newPlainText("Torch Client crash report", report));
+            cm.setPrimaryClip(ClipData.newPlainText("Integrity Client crash report", report));
             String url = issueUrl(report);
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
@@ -446,7 +446,7 @@ public final class CrashReport extends Activity {
         buttons.addView(button("Share", v -> {
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
-            send.putExtra(Intent.EXTRA_SUBJECT, "Torch Client crash report");
+            send.putExtra(Intent.EXTRA_SUBJECT, "Integrity Client crash report");
             send.putExtra(Intent.EXTRA_TEXT, report);
             startActivity(Intent.createChooser(send, "Share crash report"));
         }));

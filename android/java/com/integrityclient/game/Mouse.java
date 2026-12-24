@@ -1,4 +1,4 @@
-package com.torchclient.game;
+package com.integrityclient.game;
 
 import android.app.Activity;
 import android.view.View;

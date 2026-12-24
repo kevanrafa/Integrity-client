@@ -322,7 +322,9 @@ pub(crate) fn copy_tree(from: &Path, to: &Path) -> std::io::Result<()> {
 
 #[cfg(test)]
 pub(crate) fn fixture(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join("torch-client-tests").join(name);
+    let dir = std::env::temp_dir()
+        .join("integrity-client-tests")
+        .join(name);
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir

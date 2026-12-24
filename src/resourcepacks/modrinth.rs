@@ -7,8 +7,11 @@ use serde_json::Value;
 use crate::platform::{http, packfs, storage};
 
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) const USER_AGENT: &str =
-    "torch-client/torch-client/0.1.0 (github.com/torch-client/torch-client)";
+pub(crate) const USER_AGENT: &str = concat!(
+    "integrity-client/",
+    env!("CARGO_PKG_VERSION"),
+    " (github.com/kevanrafa/integrity-client)"
+);
 
 const API: &str = "https://api.modrinth.com/v2";
 

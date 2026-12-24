@@ -22,7 +22,7 @@ ABI=arm64-v8a
 PROFILE=android
 MIN_SDK=28
 TARGET_SDK=36
-LIB=libtorch_client.so
+LIB=libintegrity_client.so
 APK="dist/$(python3 tools/artifact_name.py name android "$@")"
 
 SINGLEPLAYER=0
@@ -174,7 +174,7 @@ mkdir -p "$STAGE/classes"
 "$JAVAC" -nowarn --release 11 \
   -classpath "$PLATFORM/android.jar" \
   -d "$STAGE/classes" \
-  android/java/com/torchclient/game/*.java
+  android/java/com/integrityclient/game/*.java
 mapfile -t class_files < <(find "$STAGE/classes" -name '*.class' | sort)
 "$BUILD_TOOLS/d8" --release \
   --min-api "$MIN_SDK" \
@@ -214,9 +214,9 @@ echo "==> zipalign"
 "$BUILD_TOOLS/zipalign" -P 16 -f 4 "$STAGE/base.apk" "$STAGE/aligned.apk"
 
 if [ "${UNSIGNED:-0}" = 1 ]; then
-  cp "$STAGE/aligned.apk" dist/torch-client-unsigned.apk
+  cp "$STAGE/aligned.apk" dist/integrity-client-unsigned.apk
   echo
-  ls -lh dist/torch-client-unsigned.apk
+  ls -lh dist/integrity-client-unsigned.apk
   exit 0
 fi
 
@@ -247,4 +247,4 @@ if [ "$RELEASE" = 1 ]; then
 fi
 echo
 echo "install it:  adb install -r $APK"
-echo "watch it:    adb logcat -s torch-client:V RustStdoutStderr:V"
+echo "watch it:    adb logcat -s integrity-client:V RustStdoutStderr:V"

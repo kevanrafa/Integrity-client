@@ -17,7 +17,7 @@ set -- ${kept[@]+"${kept[@]}"}
 if (( WINDOWS )); then
   PLATFORM=windows
   TARGET=x86_64-pc-windows-gnu
-  EXE=torch-client.exe
+  EXE=integrity-client.exe
   STRIP=x86_64-w64-mingw32-strip
   OBJDUMP=x86_64-w64-mingw32-objdump
   BUILT="target/$TARGET/release/$EXE"
@@ -29,7 +29,7 @@ elif [ "$(uname -s)" = Darwin ]; then
     arm64) PLATFORM=macos-aarch64 ;;
     *) echo "this Mac is $(uname -m); macOS zips are named for x86_64 and arm64" >&2; exit 1 ;;
   esac
-  EXE=torch-client
+  EXE=integrity-client
   STRIP=strip
   BUILT="target/release/$EXE"
   target_args=()
@@ -41,7 +41,7 @@ else
     aarch64) PLATFORM=linux-aarch64 ;;
     *) echo "this machine is $(uname -m); Linux zips are named for x86_64 and aarch64" >&2; exit 1 ;;
   esac
-  EXE=torch-client
+  EXE=integrity-client
   STRIP=strip
   BUILT="target/release/$EXE"
   target_args=()
@@ -61,8 +61,8 @@ done
 
 NAME="$(python3 tools/artifact_name.py name "$PLATFORM" "$@")"
 
-echo "==> cargo build --release --bin torch-client ${target_args[*]+"${target_args[*]}"} $*"
-cargo build --release --bin torch-client ${target_args[@]+"${target_args[@]}"} "$@"
+echo "==> cargo build --release --bin integrity-client ${target_args[*]+"${target_args[*]}"} $*"
+cargo build --release --bin integrity-client ${target_args[@]+"${target_args[@]}"} "$@"
 [ -f "$BUILT" ] || { echo "cargo produced no $BUILT" >&2; exit 1; }
 
 STAGE="target/package/$PLATFORM"

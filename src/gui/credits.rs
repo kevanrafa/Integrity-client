@@ -6,21 +6,22 @@ use crate::text::LINE_HEIGHT;
 
 const LAYOUT: HeaderFooter = HeaderFooter::new(HeaderFooter::DEFAULT_H, 42.0);
 
-const GITHUB_URL: &str = "https://github.com/torch-client/torch-client";
-const WEBSITE_URL: &str = "https://torchclient.com";
-const WEBSITE_LABEL: &str = "torchclient.com";
+const GITHUB_URL: &str = "https://github.com/kevanrafa/integrity-client";
+const UPSTREAM_URL: &str = "https://github.com/torch-client/torch-client";
+const LICENSE_URL: &str = "https://www.gnu.org/licenses/agpl-3.0.html";
+const ISSUES_URL: &str = "https://github.com/kevanrafa/integrity-client/issues";
+const WEBSITE_LABEL: &str = "Report an issue";
 const LINK_BLUE: u32 = 0x5555FF;
-const DISCORD_URL: &str = "https://discord.gg/qqXSHEYXaq";
-const MATRIX_URL: &str = "https://matrix.to/#/#torch-client:matrix.org";
 
 const BUTTONS: [(&str, &str); 3] = [
     ("GitHub", GITHUB_URL),
-    ("Discord", DISCORD_URL),
-    ("Matrix", MATRIX_URL),
+    ("Upstream", UPSTREAM_URL),
+    ("License", LICENSE_URL),
 ];
 
 const LINES: &[(Key, &str, u32)] = &[
-    (Key::NONE, "Torch Client", 0xFFFFFF),
+    (Key::NONE, "Integrity Client", 0xFFFFFF),
+    (Key::NONE, "Based on Torch Client", 0xA0A0A0),
     (Key::NONE, "", 0),
     (Key::of("credits.licensed_under"), "", 0xE0E0E0),
     (
@@ -79,7 +80,7 @@ pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> 
     let website_x = ((ctx.vw - w) * 0.5).floor();
     let website_y = row + WIDGET_HEIGHT + WEBSITE_GAP_Y;
     if title::link(p, ctx, WEBSITE_LABEL, LINK_BLUE, true, website_x, website_y) {
-        crate::platform::url::open(WEBSITE_URL);
+        crate::platform::url::open(ISSUES_URL);
     }
 
     let done = Button::new(

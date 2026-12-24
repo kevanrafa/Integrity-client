@@ -540,7 +540,7 @@ fn run(args: platform::cli::Args) -> eyre::Result<()> {
     }
     log_info!(
         "net",
-        "Torch Client ({} mode), protocol {PROTOCOL_VERSION} (MC {})",
+        "Integrity Client ({} mode), protocol {PROTOCOL_VERSION} (MC {})",
         if online { "online" } else { "offline" },
         azalea_protocol::packets::VERSION_NAME
     );

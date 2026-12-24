@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Take the comments out of the shaders a wasm module carries.
 
-    tools/wgsl_strip.py web-output/default/site/torch-client_bg.wasm [dir ...]
+    tools/wgsl_strip.py web-output/default/site/integrity-client_bg.wasm [dir ...]
 """
 
 import os

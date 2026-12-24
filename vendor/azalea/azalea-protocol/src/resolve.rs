@@ -76,12 +76,26 @@ async fn resolve_ip_without_redirects(address: &ServerAddr) -> Result<SocketAddr
     let name = Name::from_ascii(&address.host)?;
     let lookup_ip = RESOLVER.lookup_ip(name).await?;
 
-    let ip = lookup_ip
-        .iter()
-        .next()
-        .ok_or(ResolveError::from("No A/AAAA record found"))?;
+    let ip = prefer_ipv4(lookup_ip.iter()).ok_or(ResolveError::from("No A/AAAA record found"))?;
 
     Ok(SocketAddr::new(ip, address.port))
+}
+
+/// Prefer IPv4 when a hostname has both A and AAAA records.
+///
+/// The resolver returns records in an unspecified order, and an IPv6 address
+/// on a network without IPv6 routing fails immediately with "unreachable
+/// network" instead of falling back to IPv4.
+#[cfg(feature = "dns")]
+fn prefer_ipv4(ips: impl Iterator<Item = IpAddr>) -> Option<IpAddr> {
+    let mut fallback = None;
+    for ip in ips {
+        if ip.is_ipv4() {
+            return Some(ip);
+        }
+        fallback.get_or_insert(ip);
+    }
+    fallback
 }
 
 #[cfg(feature = "dns")]
@@ -107,4 +121,32 @@ pub async fn resolve_srv_redirect(address: &ServerAddr) -> Result<ServerAddr, Re
         host: srv.target.to_ascii(),
         port: srv.port,
     })
+}
+
+#[cfg(all(test, feature = "dns"))]
+mod tests {
+    use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+
+    use super::prefer_ipv4;
+
+    #[test]
+    fn chooses_ipv4_when_ipv6_comes_first() {
+        let v6 = IpAddr::V6(Ipv6Addr::LOCALHOST);
+        let v4 = IpAddr::V4(Ipv4Addr::LOCALHOST);
+        assert_eq!(prefer_ipv4([v6, v4].into_iter()), Some(v4));
+    }
+
+    #[test]
+    fn keeps_ipv4_order_when_multiple_exist() {
+        let first = IpAddr::V4(Ipv4Addr::new(192, 0, 2, 1));
+        let second = IpAddr::V4(Ipv4Addr::new(198, 51, 100, 2));
+        assert_eq!(prefer_ipv4([first, second].into_iter()), Some(first));
+    }
+
+    #[test]
+    fn falls_back_to_ipv6_and_handles_empty() {
+        let v6 = IpAddr::V6(Ipv6Addr::LOCALHOST);
+        assert_eq!(prefer_ipv4([v6].into_iter()), Some(v6));
+        assert_eq!(prefer_ipv4(std::iter::empty()), None);
+    }
 }

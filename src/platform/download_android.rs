@@ -20,7 +20,7 @@ pub(crate) fn save_with(
     let shown = kept
         .filter(|n| !n.is_empty())
         .unwrap_or_else(|| name.to_string());
-    Ok(format!("Download/Torch Client/{shown}"))
+    Ok(format!("Download/Integrity Client/{shown}"))
 }
 
 fn save_fallback(
@@ -44,7 +44,7 @@ fn open_download(name: &str, mime: &str) -> Option<i32> {
 
     let result = crate::platform::java::with_activity(|env, activity| {
         let class =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.Gallery")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.Gallery")?;
         let name: JObject = env.new_string(name)?.into();
         let mime: JObject = env.new_string(mime)?.into();
         env.call_static_method(
@@ -74,7 +74,7 @@ fn close_download(keep: bool) -> Option<String> {
 
     let result = crate::platform::java::with_activity(|env, activity| {
         let class =
-            crate::platform::java::app_class(env, activity, "com.torchclient.game.Gallery")?;
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.Gallery")?;
         let answer = env
             .call_static_method(
                 &class,

@@ -2,7 +2,7 @@ use std::path::Path;
 
 use crate::util::pack::Source;
 
-pub(crate) const NAME: &str = "Torch Vibrant";
+pub(crate) const NAME: &str = "Integrity Vibrant";
 
 macro_rules! files {
     ($($path:literal),* $(,)?) => {

@@ -55,7 +55,7 @@ trap 'status=$?; if (( status )); then echo; echo "build failed; $SITE is untouc
 
 TARGET=wasm32-unknown-unknown
 PROFILE=web
-WASM="target/$TARGET/$PROFILE/torch_client.wasm"
+WASM="target/$TARGET/$PROFILE/integrity_client.wasm"
 
 CARGO_DIR="${CARGO_HOME:-$HOME/.cargo}"
 REMAP="--remap-path-prefix=$CARGO_DIR=/cargo --remap-path-prefix=$HOME=/home/user"
@@ -197,7 +197,7 @@ if (( WORLD )); then
 fi
 
 echo "==> wasm-bindgen"
-wasm-bindgen --target web --out-dir "$DIST" --out-name torch-client --no-typescript "$WASM"
+wasm-bindgen --target web --out-dir "$DIST" --out-name integrity-client --no-typescript "$WASM"
 mark "wasm-bindgen"
 
 if python3 tools/artifact_name.py has asset_download "$@"; then
@@ -207,7 +207,7 @@ else
   python3 tools/pack_assets.py --out "$DIST/assets.bin"
 fi
 
-WASM_OUT="$DIST/torch-client_bg.wasm"
+WASM_OUT="$DIST/integrity-client_bg.wasm"
 
 WASM_OPT="${WASM_OPT:-wasm-opt}"
 if (( ! OPT )); then
@@ -259,25 +259,25 @@ python3 tools/wasm_verify.py "$WASM_OUT"
 mark "verify"
 
 echo "==> js"
-python3 tools/js_strip.py "$DIST/torch-client.js" $(find "$DIST/snippets" -name '*.js' 2>/dev/null)
+python3 tools/js_strip.py "$DIST/integrity-client.js" $(find "$DIST/snippets" -name '*.js' 2>/dev/null)
 
 if [[ -d "$DIST/snippets" ]]; then
   SNIPPET_HASH="$(cd "$DIST/snippets" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)"
   mv "$DIST/snippets" "$DIST/.snippets"
   mkdir "$DIST/snippets"
   mv "$DIST/.snippets" "$DIST/snippets/$SNIPPET_HASH"
-  sed -i -E "/^import /s#(['\"])\./snippets/#\1./snippets/$SNIPPET_HASH/#g" "$DIST/torch-client.js"
+  sed -i -E "/^import /s#(['\"])\./snippets/#\1./snippets/$SNIPPET_HASH/#g" "$DIST/integrity-client.js"
   while IFS= read -r ref; do
     if [[ ! -f "$DIST/$ref" ]]; then
       echo "the glue imports $ref, which is not in the build" >&2
       exit 1
     fi
-  done < <(grep -E '^import ' "$DIST/torch-client.js" | grep -oE "\./snippets/[^'\"]+")
+  done < <(grep -E '^import ' "$DIST/integrity-client.js" | grep -oE "\./snippets/[^'\"]+")
 fi
 
-GLUE_HASH="$(sha256sum "$DIST/torch-client.js" | cut -c1-12)"
-GLUE="torch-client.$GLUE_HASH.js"
-mv "$DIST/torch-client.js" "$DIST/$GLUE"
+GLUE_HASH="$(sha256sum "$DIST/integrity-client.js" | cut -c1-12)"
+GLUE="integrity-client.$GLUE_HASH.js"
+mv "$DIST/integrity-client.js" "$DIST/$GLUE"
 echo "    $GLUE"
 mark "js"
 
@@ -292,7 +292,7 @@ mark "gzip"
 
 echo "==> name"
 MODULE_HASH="$(sha256sum "$WASM_OUT.gz" | cut -c1-12)"
-MODULE="torch-client_bg.$MODULE_HASH.wasm.gz"
+MODULE="integrity-client_bg.$MODULE_HASH.wasm.gz"
 mv "$WASM_OUT.gz" "$DIST/$MODULE"
 echo "    $MODULE"
 mark "name"
@@ -310,21 +310,21 @@ if [[ -n "$HEARTBEAT" ]]; then
 fi
 python3 tools/minify_page.py ${page_args[@]+"${page_args[@]}"} web/index.html "$DIST/index.html"
 
-sed -i "s/torch-client_bg\.wasm\.gz/$MODULE/" "$DIST/index.html"
+sed -i "s/integrity-client_bg\.wasm\.gz/$MODULE/" "$DIST/index.html"
 
 if ! grep -q "$MODULE" "$DIST/index.html"; then
   echo "the page does not name $MODULE; the MODULE literal in web/index.html moved" >&2
   exit 1
 fi
 
-sed -i "s|\./torch-client\.js|./$GLUE|g" "$DIST/index.html"
+sed -i "s|\./integrity-client\.js|./$GLUE|g" "$DIST/index.html"
 
-if grep -q '\./torch-client\.js' "$DIST/index.html" || ! grep -q "$GLUE" "$DIST/index.html"; then
+if grep -q '\./integrity-client\.js' "$DIST/index.html" || ! grep -q "$GLUE" "$DIST/index.html"; then
   echo "the page does not import $GLUE; the glue imports in web/index.html changed" >&2
   exit 1
 fi
 
-sed "s|\./torch-client\.js|./$GLUE|" web/worker.js > "$DIST/worker.js"
+sed "s|\./integrity-client\.js|./$GLUE|" web/worker.js > "$DIST/worker.js"
 
 if ! grep -q "$GLUE" "$DIST/worker.js"; then
   echo "the worker does not import $GLUE; the glue import in web/worker.js changed" >&2

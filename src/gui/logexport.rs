@@ -142,7 +142,7 @@ fn save() -> (String, bool) {
 fn save() -> (String, bool) {
     let full = export::full();
     match export::write_file(&full) {
-        Ok(path) if crate::platform::gamefiles::share(&path, "Torch Client log") => {
+        Ok(path) if crate::platform::gamefiles::share(&path, "Integrity Client log") => {
             (crate::lang::tr!("log_export.shared").to_owned(), false)
         }
         Ok(_) => {

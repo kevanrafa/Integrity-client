@@ -91,13 +91,13 @@ pub(crate) fn root() -> PathBuf {
 fn default_root() -> PathBuf {
     #[cfg(target_os = "linux")]
     if let Some(cache) = crate::platform::storage::xdg_cache_home() {
-        return cache.join("torch-client/assets");
+        return cache.join("integrity-client/assets");
     }
     #[cfg(target_os = "macos")]
     if let Some(cache) = crate::platform::storage::macos_library("Caches") {
-        return cache.join("torch-client/assets");
+        return cache.join("integrity-client/assets");
     }
-    std::env::temp_dir().join("torch-client/assets")
+    std::env::temp_dir().join("integrity-client/assets")
 }
 
 #[cfg(target_os = "android")]

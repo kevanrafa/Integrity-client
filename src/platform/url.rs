@@ -48,7 +48,8 @@ fn android(url: &str) -> bool {
     use jni::{JValue, jni_sig, jni_str, objects::JObject};
 
     let result = crate::platform::java::with_activity(|env, activity| {
-        let class = crate::platform::java::app_class(env, activity, "com.torchclient.game.Links")?;
+        let class =
+            crate::platform::java::app_class(env, activity, "com.integrityclient.game.Links")?;
         let url: JObject = env.new_string(url)?.into();
         env.call_static_method(
             &class,

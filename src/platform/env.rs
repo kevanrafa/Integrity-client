@@ -38,13 +38,13 @@ const ALL: &[Var] = &[
         default: if cfg!(target_os = "android") {
             "the package's own data directory"
         } else if cfg!(target_os = "windows") {
-            "torch-client\\config under %LOCALAPPDATA%"
+            "integrity-client\\config under %LOCALAPPDATA%"
         } else if cfg!(target_os = "linux") {
-            "torch-client under $XDG_CONFIG_HOME (or ~/.config) if that exists, else /tmp/torch-client"
+            "integrity-client under $XDG_CONFIG_HOME (or ~/.config) if that exists, else /tmp/integrity-client"
         } else if cfg!(target_os = "macos") {
-            "~/Library/Application Support/torch-client"
+            "~/Library/Application Support/integrity-client"
         } else {
-            "/tmp/torch-client"
+            "/tmp/integrity-client"
         },
         enabled: !cfg!(target_arch = "wasm32"),
     },
@@ -52,13 +52,13 @@ const ALL: &[Var] = &[
         name: "MC_ASSET_DIR",
         what: "where downloaded assets are stored",
         default: if cfg!(target_os = "windows") {
-            "torch-client\\assets under %LOCALAPPDATA%"
+            "integrity-client\\assets under %LOCALAPPDATA%"
         } else if cfg!(target_os = "linux") {
-            "torch-client/assets under $XDG_CACHE_HOME (~/.cache)"
+            "integrity-client/assets under $XDG_CACHE_HOME (~/.cache)"
         } else if cfg!(target_os = "macos") {
-            "~/Library/Caches/torch-client/assets"
+            "~/Library/Caches/integrity-client/assets"
         } else {
-            "torch-client/assets under the system temporary directory"
+            "integrity-client/assets under the system temporary directory"
         },
         enabled: cfg!(all(feature = "asset_download", not(target_arch = "wasm32"))),
     },

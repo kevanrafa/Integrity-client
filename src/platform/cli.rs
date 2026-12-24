@@ -65,9 +65,9 @@ const HELP: &str = "\
 A from-scratch Minecraft client.
 
 USAGE
-    torch-client [OPTIONS] [ADDRESS]
-    torch-client [OPTIONS] <USERNAME> <ADDRESS>
-    torch-client <ACTION>
+    integrity-client [OPTIONS] [ADDRESS]
+    integrity-client [OPTIONS] <USERNAME> <ADDRESS>
+    integrity-client <ACTION>
 
 ARGUMENTS
     One argument is the address. Two are the username and then the address.
@@ -180,21 +180,22 @@ const HELP_EAGLER: &str =
 #[cfg(not(target_arch = "wasm32"))]
 const EXAMPLES: &str = "
 EXAMPLES
-    torch-client
-    torch-client localhost:25565
-    torch-client Steve play.example.com
-    torch-client --username Steve --address play.example.com
-    torch-client -u Steve --ip wss://play.example.net
-    torch-client --access-token \"$TOKEN\" play.example.com
-    torch-client --dir
-    torch-client --reset-config
-    torch-client --reset --yes
-    torch-client --env
-    torch-client --ping play.example.com
+    integrity-client
+    integrity-client localhost:25565
+    integrity-client Steve play.example.com
+    integrity-client --username Steve --address play.example.com
+    integrity-client -u Steve --ip wss://play.example.net
+    integrity-client --access-token \"$TOKEN\" play.example.com
+    integrity-client --dir
+    integrity-client --reset-config
+    integrity-client --reset --yes
+    integrity-client --env
+    integrity-client --ping play.example.com
 ";
 
 #[cfg(all(feature = "native_shaders", not(target_arch = "wasm32")))]
-const EXAMPLES_SHADER: &str = "    torch-client --check-shader shaderpacks/native/deferred --json
+const EXAMPLES_SHADER: &str =
+    "    integrity-client --check-shader shaderpacks/native/deferred --json
 ";
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -203,7 +204,7 @@ pub(crate) fn parse() -> Args {
         Ok(Command::Play(args)) => args,
         Ok(Command::Run(action)) => std::process::exit(run_action(action)),
         Err(message) => {
-            eprintln!("{message}\n\nTry `torch-client --help`.");
+            eprintln!("{message}\n\nTry `integrity-client --help`.");
             std::process::exit(2);
         }
     }
@@ -416,7 +417,7 @@ fn print_env() {
     }
     println!(
         "\nOnly what this build acts on is listed; other features add more.\nSet in the usual way: \
-         `MC_DEBUG=net,chunks torch-client play.example.com`."
+         `MC_DEBUG=net,chunks integrity-client play.example.com`."
     );
 }
 

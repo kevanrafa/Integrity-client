@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.torchclient.game"
+    package="com.integrityclient.game"
     android:versionCode="17"
     android:versionName="0.1.17">
 
@@ -18,7 +18,7 @@
         android:required="true" />
 
     <application
-        android:label="Torch Client"
+        android:label="Integrity Client"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="false"
         android:allowNativeHeapPointerTagging="false"
@@ -36,11 +36,11 @@
 
             <meta-data
                 android:name="android.app.lib_name"
-                android:value="torch_client" />
+                android:value="integrity_client" />
         </activity>
 
         <activity
-            android:name="com.torchclient.game.CrashReport"
+            android:name="com.integrityclient.game.CrashReport"
             android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
             android:exported="true">
             <intent-filter>
@@ -64,7 +64,7 @@
 
         <provider
             android:name=".GameFiles"
-            android:authorities="com.torchclient.game.documents"
+            android:authorities="com.integrityclient.game.documents"
             android:exported="true"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS"

@@ -10,7 +10,7 @@
   "options_screen.reset_all.title": "Reset all options?",
   "options_screen.reset_all.message": "Every setting and key bind goes back to its default.",
   "options_screen.reset_all.yes": "Reset",
-  "options_screen.open_client_folder": "Open torch-client Folder",
+  "options_screen.open_client_folder": "Open integrity-client Folder",
   "options_screen.open_game_files": "Open Game Files",
   "options_screen.export_log": "Export Log...",
   "options_screen.networking": "Networking...",

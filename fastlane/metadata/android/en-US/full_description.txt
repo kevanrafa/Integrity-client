@@ -1,4 +1,4 @@
-Torch is a Minecraft client rebuilt from the ground up in Rust. It runs at a higher frame rate and uses less RAM than the vanilla client.
+Integrity Client is a Minecraft client rebuilt from the ground up in Rust. It runs at a higher frame rate and uses less RAM than the vanilla client.
 
 It supports 26.3, 26.2, 26.1 and 1.21.11 servers.
 
@@ -7,11 +7,11 @@ Requirements:
 - Android 9 or newer
 
 Network use:
-- On first launch Torch downloads the game's assets (textures, models, language files) from Mojang's asset server.
+- On first launch Integrity Client downloads the game's assets (textures, models, language files) from Mojang's asset server.
 - Optional sign in using Minecraft account connects to Microsoft/Mojang's servers to authenticate
 - Player skins and capes are downloaded from Mojang's servers (during gameplay)
 
-Torch is in early development. Some features are missing and things might be broken.
-https://github.com/torch-client/torch-client/issues
+Integrity Client is in early development. Some features are missing and things might be broken.
+https://github.com/kevanrafa/integrity-client/issues
 
-Torch is not affiliated with Mojang Studios or Microsoft.
+Integrity Client is a fork of Torch Client (https://github.com/torch-client/torch-client) and is not affiliated with Mojang Studios or Microsoft.

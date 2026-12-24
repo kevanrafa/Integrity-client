@@ -1,7 +1,7 @@
 format = 1
 api = "1.0"
 id = "torch_vibrant"
-name = "Torch Vibrant"
+name = "Integrity Vibrant"
 version = "1.0.0"
 
 [requires]

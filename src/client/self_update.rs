@@ -10,10 +10,10 @@ use crate::platform::storage;
 use crate::util::zip;
 
 const ASSET: &str = match (cfg!(feature = "click_gui"), cfg!(target_os = "windows")) {
-    (false, false) => "torch-client-linux-x86_64.zip",
-    (true, false) => "torch-client-clickgui-linux-x86_64.zip",
-    (false, true) => "torch-client-windows-x86_64.exe.zip",
-    (true, true) => "torch-client-clickgui-windows-x86_64.exe.zip",
+    (false, false) => "integrity-client-linux-x86_64.zip",
+    (true, false) => "integrity-client-clickgui-linux-x86_64.zip",
+    (false, true) => "integrity-client-windows-x86_64.exe.zip",
+    (true, true) => "integrity-client-clickgui-windows-x86_64.exe.zip",
 };
 
 const EXE_MAGIC: &[u8] = if cfg!(target_os = "windows") {

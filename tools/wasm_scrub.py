@@ -5,7 +5,7 @@
     `file!()` produces at compile time. The paths never enter the module, and
     they stay well-formed, so bevy still finds its `src` component.
     file on disk.
-    tools/wasm_scrub.py web-output/hardened/site/torch-client_bg.wasm
+    tools/wasm_scrub.py web-output/hardened/site/integrity-client_bg.wasm
 """
 
 import sys

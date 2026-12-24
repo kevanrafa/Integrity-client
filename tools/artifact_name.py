@@ -14,7 +14,7 @@ def feature_table():
         check=True, capture_output=True, text=True,
     ).stdout
     meta = json.loads(out)
-    root = next(p for p in meta["packages"] if p["name"] == "torch-client")
+    root = next(p for p in meta["packages"] if p["name"] == "integrity-client")
     return root["features"]
 
 def requested(args):
@@ -53,22 +53,22 @@ def enabled(args):
 def name(platform, on):
     gui = "-clickgui" if "click_gui" in on else ""
     if platform == "linux":
-        return "torch-client%s-linux-x86_64.zip" % gui
+        return "integrity-client%s-linux-x86_64.zip" % gui
     if platform == "linux-aarch64":
-        return "torch-client%s-linux-aarch64.zip" % gui
+        return "integrity-client%s-linux-aarch64.zip" % gui
     if platform == "macos-x86_64":
-        return "torch-client%s-macos-x86_64.zip" % gui
+        return "integrity-client%s-macos-x86_64.zip" % gui
     if platform == "macos-aarch64":
-        return "torch-client%s-macos-aarch64.zip" % gui
+        return "integrity-client%s-macos-aarch64.zip" % gui
     if platform == "windows":
-        return "torch-client%s-windows-x86_64.exe.zip" % gui
+        return "integrity-client%s-windows-x86_64.exe.zip" % gui
     if platform == "android":
         gl = "-opengl" if "opengl" in on else ""
-        return "torch-client-android-arm64%s.apk" % gl
+        return "integrity-client-android-arm64%s.apk" % gl
     if platform == "web":
         mobile = "-mobile" if "mobile_ui" in on else ""
         legit = "" if "click_gui" in on else "-legit"
-        return "torch-client-html%s%s-beta.html" % (mobile, legit)
+        return "integrity-client-html%s%s-beta.html" % (mobile, legit)
     sys.exit("unknown platform %r (linux, linux-aarch64, macos-x86_64, macos-aarch64, windows, android, web)" % platform)
 
 def main():

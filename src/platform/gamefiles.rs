@@ -1,6 +1,6 @@
 use jni::{JValue, jni_sig, jni_str, objects::JObject, objects::JString};
 
-const CLASS: &str = "com.torchclient.game.LogExport";
+const CLASS: &str = "com.integrityclient.game.LogExport";
 
 pub(crate) fn open() -> bool {
     let result = crate::platform::java::with_activity(|env, activity| {

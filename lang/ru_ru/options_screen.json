@@ -6,7 +6,7 @@
   "options_screen.manage_storage": "Управление данными...",
   "options_screen.manage_storage.title": "Управление данными",
   "options_screen.reset_all": "Сбросить все настройки",
-  "options_screen.open_client_folder": "Открыть папку torch-client",
+  "options_screen.open_client_folder": "Открыть папку integrity-client",
   "options_screen.restart_tutorial": "Пройти обучение заново",
   "options_screen.check_assets": "Установить недостающие ресурсы",
   "options_screen.nothing_missing": "Всё на месте",

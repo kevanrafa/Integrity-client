@@ -43,7 +43,7 @@ name = "Ground Fog"
 help = "Haze that is thickest at sea level and thins with height."
 
 [screen.main]
-name = "Torch Vibrant"
+name = "Integrity Vibrant"
 
 [preset.fast]
 name = "Fast"

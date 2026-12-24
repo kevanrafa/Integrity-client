@@ -657,7 +657,7 @@
     "modules.replay_recorder.name": "ReplayRecorder",
     "modules.replay_recorder.desc": "Records each session from the moment you join, to watch from the Replays button the multiplayer screen shows while this is on. Turned on in a world, it starts with the next join",
     "modules.replay_recorder.FORMAT.name": "Format",
-    "modules.replay_recorder.FORMAT.tip": "ReplayMod: a .mcpr file ReplayMod opens too. Torch: this client's format, which seeks faster and survives a crash",
+    "modules.replay_recorder.FORMAT.tip": "ReplayMod: a .mcpr file ReplayMod opens too. Integrity: this client's format, which seeks faster and survives a crash",
     "modules.fight_log.name": "FightLog",
     "modules.fight_log.desc": "Saves the last seconds of a fight to a text file when you die: your state, the targets, every hit, what the combat modules did and what the server answered. Also when you disconnect mid fight or switch this off",
     "modules.fight_log.SECONDS.name": "Seconds",

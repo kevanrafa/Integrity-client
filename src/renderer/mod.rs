@@ -117,7 +117,10 @@ pub struct CameraPinnedMeshes;
 pub const TILE_PX: u32 = 16;
 
 pub fn embedded_path(path: &str) -> String {
-    let crate_name = module_path!().split(':').next().unwrap_or("torch_client");
+    let crate_name = module_path!()
+        .split(':')
+        .next()
+        .unwrap_or("integrity_client");
     format!("embedded://{crate_name}/{path}")
 }
 

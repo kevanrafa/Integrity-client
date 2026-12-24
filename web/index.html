@@ -1,15 +1,13 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Torch Client</title>
+<title>Integrity Client</title>
 
 <meta name="description" content="Unofficial Minecraft client to play in your browser">
-<meta property="og:title" content="Torch Client">
+<meta property="og:title" content="Integrity Client">
 <meta property="og:description" content="Unofficial Minecraft client to play in your browser">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Torch">
-<meta property="og:url" content="https://torchclient.com/play/">
-<link rel="canonical" href="https://torchclient.com/play/">
+<meta property="og:site_name" content="Integrity Client">
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
@@ -76,7 +74,7 @@
 <div id="stage"><canvas id="canvas" hidden></canvas></div>
 
 <script type="module">
-  import init, { start_web, take_web_assets, asset_cache_key, ships_assets, seed_mod_file, stored_assets_loaded } from "./torch-client.js";
+  import init, { start_web, take_web_assets, asset_cache_key, ships_assets, seed_mod_file, stored_assets_loaded } from "./integrity-client.js";
 
   globalThis.torchWorker = "./worker.js";
   globalThis.torchSeedWorker = "./seed_worker.js";
@@ -260,7 +258,7 @@
     }
   };
 
-  const DB = "torch-client";
+  const DB = "integrity-client";
   const STORE = "assets";
 
   const connections = new Map();
@@ -319,7 +317,7 @@
     if (await keepAssets()) location.reload();
   };
 
-  const MODS_DB = "torch-client-mods";
+  const MODS_DB = "integrity-client-mods";
   const MODS_STORE = "files";
 
   function keepMod(run) {
@@ -404,8 +402,8 @@
     return buffer.buffer;
   }
 
-  const MODULE = "torch-client_bg.wasm.gz";
-  const MODULE_BASE = "torch-client_bg.wasm";
+  const MODULE = "integrity-client_bg.wasm.gz";
+  const MODULE_BASE = "integrity-client_bg.wasm";
 
   async function fetchModule(onProgress) {
     let packed = null;
@@ -486,7 +484,7 @@
   document.addEventListener("paste", (event) => {
     const text = event.clipboardData?.getData("text") ?? "";
     if (text) {
-      import("./torch-client.js").then((m) => m.on_paste?.(text));
+      import("./integrity-client.js").then((m) => m.on_paste?.(text));
     }
   });
 </script>

@@ -1,1 +1,1 @@
-Torch Client
+Integrity Client

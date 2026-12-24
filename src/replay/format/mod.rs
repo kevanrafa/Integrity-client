@@ -118,7 +118,7 @@ impl Meta {
             date_ms: crate::platform::time::unix_ms(),
             mc_version: azalea_protocol::packets::VERSION_NAME.to_owned(),
             protocol: azalea_protocol::packets::PROTOCOL_VERSION,
-            generator: "Torch Client".to_owned(),
+            generator: "Integrity Client".to_owned(),
             self_id: -1,
         }
     }
