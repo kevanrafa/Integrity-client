@@ -1,6 +1,6 @@
 # Packaging notes
 
-Status as of 2026-12-24. These notes track the Windows compression and installer work.
+Status as of 2026-12-27. These notes track the Windows compression and installer work.
 
 ## Current portable build
 
@@ -59,6 +59,28 @@ The first GitHub Actions release completed successfully on 2026-12-24:
 
 The Windows ZIPs include the singleplayer world DLL, unlike the local MSVC
 binary measured above.
+
+## Published v0.1.18 release
+
+<https://github.com/kevanrafa/Integrity-client/releases/tag/v0.1.18>
+
+Built by the Build workflow (`workflow_dispatch`, `android=true`, `draft=false`):
+
+| Asset | Size |
+| --- | --- |
+| `integrity-client-android-arm64.apk` | 50,905,903 bytes (48.5 MiB) |
+| `integrity-client-clickgui-linux-x86_64.zip` | 54,442,643 bytes (51.9 MiB) |
+| `integrity-client-clickgui-windows-x86_64.exe.zip` | 57,371,839 bytes (54.7 MiB) |
+| `integrity-client-html-beta.html` | 14,586,318 bytes (13.9 MiB) |
+| `integrity-client-html-legit-beta.html` | 12,832,104 bytes (12.2 MiB) |
+| `integrity-client-html-mobile-beta.html` | 14,241,027 bytes (13.6 MiB) |
+| `integrity-client-linux-x86_64.zip` | 50,946,681 bytes (48.6 MiB) |
+| `integrity-client-windows-x86_64.exe.zip` | 53,794,447 bytes (51.3 MiB) |
+
+The Android APK is arm64-v8a only and is signed with the release keystore
+stored in the repository secrets (`ANDROID_KEYSTORE_B64`, `ANDROID_KS_PASS`,
+`ANDROID_KEY_PASS`, `ANDROID_KEY_ALIAS`). Keep a backup of that keystore and
+its password outside the repository; it is required to sign future APK updates.
 
 ## Planned Windows installer
 
