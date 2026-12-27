@@ -39,6 +39,21 @@ const BUTTON_WIDTH: f32 = 64.0;
 const BUTTON_GAP_X: f32 = 4.0;
 const WEBSITE_GAP_Y: f32 = 8.0;
 
+// The credits illustration is 468x593; it sits left of a 200-wide text column.
+const ART_ASPECT: f32 = 468.0 / 593.0;
+const ART_GAP: f32 = 14.0;
+const ART_EDGE: f32 = 8.0;
+const ART_MAX_H: f32 = 196.0;
+const COLUMN_W: f32 = 200.0;
+
+fn art_size(vw: f32, vh: f32) -> Option<(f32, f32)> {
+    let (_, _, _, content_h) = LAYOUT.content_rect(vw, vh);
+    let max_h = (content_h - ART_EDGE).clamp(0.0, ART_MAX_H);
+    let max_w = (vw - COLUMN_W - ART_GAP - ART_EDGE).max(0.0);
+    let h = max_h.min(max_w / ART_ASPECT).floor();
+    (h >= 32.0).then(|| ((h * ART_ASPECT).floor(), h))
+}
+
 pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> {
     p.text_centered(
         crate::lang::tr!("credits.title"),
@@ -54,6 +69,24 @@ pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> 
         + WEBSITE_GAP_Y
         + LINE_HEIGHT;
     let (_, content_y, _, content_h) = LAYOUT.content_rect(ctx.vw, ctx.vh);
+
+    let art = art_size(ctx.vw, ctx.vh);
+    let total_w = art.map_or(COLUMN_W, |(w, _)| w + ART_GAP + COLUMN_W);
+    let left = ((ctx.vw - total_w) * 0.5).floor().max(0.0);
+    if let Some((art_w, art_h)) = art {
+        let art_x = left;
+        let art_y = (content_y + (content_h - art_h) * 0.5).floor();
+        p.fill(
+            art_x - 2.0,
+            art_y - 2.0,
+            art_w + 4.0,
+            art_h + 4.0,
+            0x8000_0000,
+        );
+        p.sprite("branding/credits", art_x, art_y, art_w, art_h);
+    }
+    let col_x = left + art.map_or(0.0, |(w, _)| w + ART_GAP);
+
     let mut y = (content_y + (content_h - block_h) * 0.5)
         .floor()
         .max(content_y);
@@ -61,14 +94,13 @@ pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> 
         let line = key.or(line);
         if !line.is_empty() {
             let w = p.atlas.font.width_str(line);
-            p.text_plain(line, ((ctx.vw - w) * 0.5).floor(), y, color, true);
+            p.text_plain(line, (col_x + (COLUMN_W - w) * 0.5).floor(), y, color, true);
         }
         y += LINE_HEIGHT;
     }
 
-    let x = widgets::centered_x(ctx.vw);
     let row = y + BUTTON_GAP_Y;
-    let mut button_x = x;
+    let mut button_x = col_x;
     for (label, url) in BUTTONS {
         if Button::new(button_x, row, BUTTON_WIDTH, WIDGET_HEIGHT, label).draw(p, ctx) {
             crate::platform::url::open(url);
@@ -77,14 +109,14 @@ pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> 
     }
 
     let w = p.atlas.font.width_str(WEBSITE_LABEL);
-    let website_x = ((ctx.vw - w) * 0.5).floor();
+    let website_x = (col_x + (COLUMN_W - w) * 0.5).floor();
     let website_y = row + WIDGET_HEIGHT + WEBSITE_GAP_Y;
     if title::link(p, ctx, WEBSITE_LABEL, LINK_BLUE, true, website_x, website_y) {
         crate::platform::url::open(ISSUES_URL);
     }
 
     let done = Button::new(
-        x,
+        widgets::centered_x(ctx.vw),
         LAYOUT.footer_y(ctx.vh),
         WIDGET_WIDTH_BIG,
         WIDGET_HEIGHT,
@@ -92,4 +124,19 @@ pub fn draw(p: &mut Painter, ctx: &ScreenCtx, parent: Screen) -> Option<Screen> 
     )
     .draw(p, ctx);
     (done || ctx.input.escape).then_some(parent)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn credits_art_fits_beside_the_text_column() {
+        for (vw, vh) in [(427.0, 240.0), (320.0, 240.0), (640.0, 360.0)] {
+            let (w, h) = art_size(vw, vh).expect("art should fit");
+            assert!(w > 0.0 && h > 0.0);
+            assert!(w + ART_GAP + COLUMN_W <= vw);
+            assert!(h <= LAYOUT.content_rect(vw, vh).3);
+        }
+    }
 }

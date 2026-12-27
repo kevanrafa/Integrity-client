@@ -1,0 +1,3 @@
+- New Integrity Client logo, launcher icons, and title-screen branding
+- Credits screen illustration
+- Android arm64 APK release build

@@ -3888,7 +3888,7 @@ dependencies = [
 
 [[package]]
 name = "integrity-client"
-version = "0.1.17"
+version = "0.1.18"
 dependencies = [
  "alsa",
  "arboard",

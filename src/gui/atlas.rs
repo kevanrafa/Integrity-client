@@ -538,6 +538,17 @@ struct Extra {
 
 pub const GLINT_SPRITE: &str = "enchanted_glint";
 
+const BRANDING_SPRITES: [(&str, &[u8]); 2] = [
+    (
+        "branding/lockup",
+        include_bytes!("../../branding/logo-lockup.png"),
+    ),
+    (
+        "branding/credits",
+        include_bytes!("../../branding/credits.png"),
+    ),
+];
+
 const EXTRAS: &[Extra] = &[
     Extra {
         key: "menu_background",
@@ -931,6 +942,18 @@ pub fn build_gui_atlas(assets: &Path) -> GuiAtlas {
             image: img,
             scaling: extra.scaling,
         });
+    }
+
+    for (key, bytes) in BRANDING_SPRITES {
+        match image::load_from_memory(bytes) {
+            Ok(img) => entries.push(Entry {
+                kind: Kind::Sprite,
+                key: key.to_string(),
+                image: img.to_rgba8(),
+                scaling: Scaling::Stretch,
+            }),
+            Err(e) => crate::log_warn!("atlas", "branding sprite {key}: {e}"),
+        }
     }
 
     if let Some(image) = dirt_tile(&textures) {

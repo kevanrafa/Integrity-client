@@ -29,6 +29,10 @@ const LOGO_Y: f32 = 30.0;
 const EDITION_W: f32 = 128.0;
 const EDITION_H: f32 = 14.0;
 const EDITION_OVERLAP: f32 = 7.0;
+const BRAND_X: f32 = 6.0;
+const BRAND_Y: f32 = 6.0;
+const BRAND_W: f32 = 132.0;
+const BRAND_H: f32 = BRAND_W * 139.0 / 528.0;
 
 const BOTTOM_ROW_STEP: f32 = 36.0;
 const MENU_ROW_STEP: f32 = 24.0;
@@ -71,6 +75,7 @@ pub fn draw(p: &mut Painter, state: &mut GuiState, ctx: &ScreenCtx) {
 
     let logo_x = (ctx.vw / 2.0 - LOGO_W / 2.0).floor();
     logo(p, ctx.vw, LOGO_Y);
+    p.sprite("branding/lockup", BRAND_X, BRAND_Y, BRAND_W, BRAND_H);
 
     if let Some(splash) = session_splash() {
         let splash_x = logo_x + LOGO_W * 0.7;

@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/logo.png" width="112" alt="Integrity Client logo"></p>
+
 # Integrity Client
 
 Integrity Client is a Minecraft client rebuilt from the ground up in Rust, forked from [Torch Client](https://github.com/torch-client/torch-client). No JVM, a third of the memory, and twice the frame performance of the vanilla Java client.
@@ -11,7 +13,7 @@ This fork keeps Torch's game engine and adds its own branding, its own config/ca
 
 ## Download
 
-Prebuilt Integrity Client builds for Windows, Linux, and the web are on the [releases page](https://github.com/kevanrafa/Integrity-client/releases). The Windows and Linux downloads are portable ZIPs; the web builds are single-file HTML files. There is no Windows installer yet.
+Prebuilt Integrity Client builds for Windows, Linux, Android, and the web are on the [releases page](https://github.com/kevanrafa/Integrity-client/releases). The Windows and Linux downloads are portable ZIPs, Android is an arm64 APK, and the web builds are single-file HTML files. There is no Windows installer yet.
 
 You can also build from source below. Upstream Torch Client builds are on the [Torch releases page](https://github.com/torch-client/torch-client/releases), but they are not Integrity Client and do not include this fork's fixes.
 

@@ -21,6 +21,12 @@ remains with the Torch Client authors; see `LICENSE`,
     internal `torch_vibrant` id and source folder are kept for compatibility).
   - Windows/web/Android launcher icon and Android package
     `com.integrityclient.game`.
+  - Brand artwork replaces the initial placeholder shield icon:
+    `branding/logo.svg` is the source emblem, `branding/logo.png` is the
+    rounded app icon, `branding/logo-lockup.png` adds the wordmark shown
+    at the top left of the title screen, and `branding/credits.png`
+    (derived from `branding/credits-source.png`) is shown on the credits
+    screen. `tools/gen_branding.py` regenerates the icons and UI art.
   - Config, cache, temporary, and storage folders use `integrity-client`.
   - New fork documentation in `README.md` and Fastlane metadata.
 - DNS fix in `vendor/azalea/azalea-protocol/src/resolve.rs`:
